@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Iphone-like calculator</title>
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="container">
+        <div id="displayResult">
+            <p id="result"></p>
+        </div>
+        <div id="pad">
+                <button onclick="clearDisplay()" class="gray-btn"  style="grid-area: clear;">C</button>
+                <button  class="gray-btn" style="grid-area: clearx;"></button>
+                <button  class="gray-btn" style="grid-area: clearz;"></button>
+
+    
+                <button class="orange-btn" onclick="appendToDisplay('/')" style="grid-area: slash;">/</button>
+                <button class="orange-btn" onclick="appendToDisplay('*')" style="grid-area: mult;">x</button>
+                <button class="orange-btn" onclick="appendToDisplay('-')" style="grid-area: minus;">-</button>
+                <button class="orange-btn" onclick="appendToDisplay('+')" style="grid-area: plus">+</button>
+                <button class="orange-btn" onclick="equal()" style="grid-area: equal;">=</button>
+
+            
+                <button class="dark-gray-btn" onclick="appendToDisplay('1')" style="grid-area: uno;">1</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('2')" style="grid-area: dos;">2</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('3')" style="grid-area: tres;">3</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('4')" style="grid-area: cuatro;">4</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('5')" style="grid-area: cinco;">5</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('6')" style="grid-area: seis;">6</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('7')" style="grid-area: siete;">7</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('8')" style="grid-area: ocho;">8</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('9')" style="grid-area: nueve;">9</button>
+                <button class="dark-gray-btn" id="num0" onclick="appendToDisplay('0')" style="grid-area: cero;">0</button>
+                <button class="dark-gray-btn" onclick="appendToDisplay('.')" style="grid-area: dot">.</button>
+            
+        </div>
+    </div>
+</body>
+<script>
+
+        const result = document.getElementById('result');
+
+        function appendToDisplay(input) {
+            result.innerHTML += input;
+        }
+
+        function clearDisplay() {
+            result.innerHTML = ''; // Set to an empty string
+        }
+
+        function equal() {
+            try {
+                result.innerHTML = eval(result.innerHTML);
+            }
+            catch(error) {
+                result.innerHTML = 'Error';
+            }
+        }
+    </script>
+</html>
